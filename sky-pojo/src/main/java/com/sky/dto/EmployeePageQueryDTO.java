@@ -1,19 +1,17 @@
 package com.sky.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
 
+@EqualsAndHashCode(callSuper = true)
 @Data
-public class EmployeePageQueryDTO implements Serializable {
+@Schema(description = "用户分页查询条件")
+public class EmployeePageQueryDTO extends PageQuery implements Serializable {
 
     //员工姓名
     private String name;
-
-    //页码
-    private int page;
-
-    //每页显示记录数
-    private int pageSize;
 
 }
