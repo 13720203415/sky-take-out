@@ -7,12 +7,14 @@ import com.sky.result.Result;
 import com.sky.server.SetMealService;
 import com.sky.vo.SetmealVO;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Tag(name = "套餐管理")
 @RestController
 @RequiredArgsConstructor
 @Slf4j

@@ -19,6 +19,7 @@ import com.sky.result.Result;
 import com.sky.server.*;
 import com.sky.vo.DishVO;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -171,5 +172,20 @@ public class DishServiceImpl extends ServiceImpl<DishMapper, Dish> implements Di
     @Override
     public List<Dish> getDishsByCategoryId(Integer categoryId) {
         return lambdaQuery().eq(Dish::getCategoryId, categoryId).eq(Dish::getStatus, StatusConstant.ENABLE).list();
+    }
+
+    @Override
+    public List<DishVO> getDishsByCategoryIdWithFlavor(Integer categoryId) {
+        List<Dish> dishList = lambdaQuery().eq(Dish::getCategoryId, categoryId).eq(Dish::getStatus, StatusConstant.ENABLE).list();
+        List<DishVO> dishVOList = new ArrayList<>();
+        dishList.forEach(dish -> {
+            DishVO dishVO = new DishVO();
+            BeanUtils.copyProperties(dish, dishVO);
+            //根据菜品id查询对应的口味
+            List<DishFlavor> flavors = dishFlavorService.lambdaQuery().eq(DishFlavor::getDishId, dish.getId()).list();
+            dishVO.setFlavors(flavors);
+            dishVOList.add(dishVO);
+        });
+        return dishVOList;
     }
 }

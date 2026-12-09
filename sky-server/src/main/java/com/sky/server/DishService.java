@@ -24,4 +24,6 @@ public interface DishService extends IService<Dish> {
     void batchDeleteDishByIds(List<Long> ids);
 
     List<Dish> getDishsByCategoryId(Integer categoryId);
+
+    List<DishVO> getDishsByCategoryIdWithFlavor(Integer categoryId);
 }

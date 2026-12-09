@@ -49,6 +49,7 @@ public class UserLoginController {
     @Operation(summary = "退出登录")
     @PostMapping("/logout")
     public Result logout() {
+
         return Result.success();
     }
 }

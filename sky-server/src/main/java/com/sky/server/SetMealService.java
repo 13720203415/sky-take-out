@@ -5,6 +5,7 @@ import com.sky.dto.SetmealDTO;
 import com.sky.dto.SetmealPageQueryDTO;
 import com.sky.entity.Setmeal;
 import com.sky.result.PageResult;
+import com.sky.vo.DishItemVO;
 import com.sky.vo.SetmealVO;
 
 import java.util.List;
@@ -21,4 +22,8 @@ public interface SetMealService extends IService<Setmeal> {
     void saveSetmeal(SetmealDTO setmealDTO);
 
     void updateSetmeal(SetmealDTO setmealDTO);
+
+    List<DishItemVO> getDishsById(Long id);
+
+    List<Setmeal> getSetmealByCategory(Integer categoryId);
 }

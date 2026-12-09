@@ -18,6 +18,7 @@ import com.sky.server.CategoryService;
 import com.sky.server.DishService;
 import com.sky.server.SetMealService;
 import com.sky.server.SetmealDishService;
+import com.sky.vo.DishItemVO;
 import com.sky.vo.DishVO;
 import com.sky.vo.SetmealVO;
 import org.springframework.beans.BeanUtils;
@@ -29,8 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
-
-import static org.apache.commons.lang3.BooleanUtils.forEach;
 
 @Service
 public class SetMealServiceImpl extends ServiceImpl<SetMealMapper, Setmeal> implements SetMealService {
@@ -161,5 +160,36 @@ public class SetMealServiceImpl extends ServiceImpl<SetMealMapper, Setmeal> impl
             });
             setmealDishService.saveOrUpdateBatch(setmealDishes);
         }
+    }
+
+    /**
+     * 根据套餐id 查询这个套餐下面的菜品详情
+     * @param id
+     * @return
+     */
+    @Override
+    public List<DishItemVO> getDishsById(Long id) {
+        List<SetmealDish> setmealDishes = setmealDishService.lambdaQuery().eq(SetmealDish::getSetmealId, id).list();
+        List<DishItemVO> voList = setmealDishes.stream().map(setmealDish ->{
+            DishItemVO dishItemVO = new DishItemVO();
+            dishItemVO.setCopies(setmealDish.getCopies());
+            dishItemVO.setName(setmealDish.getName());
+            Dish dish = dishService.getById(setmealDish.getDishId());
+            dishItemVO.setImage(dish.getImage());
+            dishItemVO.setDescription(dish.getDescription());
+            return dishItemVO;
+        }).toList();
+
+        return voList;
+    }
+
+    /**
+     * 根据分类id 查询套餐
+     * @param categoryId
+     * @return
+     */
+    @Override
+    public List<Setmeal> getSetmealByCategory(Integer categoryId) {
+        return lambdaQuery().eq(Setmeal::getCategoryId, categoryId).eq(Setmeal::getStatus, StatusConstant.ENABLE).list();
     }
 }

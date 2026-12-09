@@ -17,7 +17,7 @@ import java.util.List;
 
 @Tag(name = "分类管理")
 @RequestMapping("/admin/category")
-@RestController
+@RestController("AdminCategoryController")
 @RequiredArgsConstructor
 @Slf4j
 public class CategoryController {
